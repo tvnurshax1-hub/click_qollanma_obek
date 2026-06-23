@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Click SuperApp — Qo'llanma / Руководство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f0f4fc;
+            padding: 16px 12px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-wrapper {
+            max-width: 440px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0, 20, 50, 0.08);
+            padding: 20px 16px 24px;
+            position: relative;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .lang-btn {
+            background: #e6edf8;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f3f6e;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .lang-btn.active {
+            background: #2b6ef0;
+            color: white;
+        }
+
+        .lang-btn:active {
+            opacity: 0.7;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0a1a32;
+        }
+
+        .header .badge {
+            background: #e6edf8;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: #1f3f6e;
+            font-weight: 500;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .step-dot {
+            flex: 1;
+            height: 5px;
+            border-radius: 10px;
+            background: #dde3ef;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .step-dot.active {
+            background: #2b6ef0;
+        }
+
+        .step-dot.done {
+            background: #2b6ef0;
+            opacity: 0.4;
+        }
+
+        .card {
+            background: #f8faff;
+            border-radius: 24px;
+            padding: 14px;
+            border: 1px solid #eaf0fa;
+            margin-bottom: 16px;
+        }
+
+        .card .step-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2b6ef0;
+            background: #e2ecfe;
+            display: inline-block;
+            padding: 2px 16px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid #e2eaf5;
+            display: block;
+            background: #f0f5fe;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .card .img-note {
+            font-size: 12px;
+            color: #6f82a3;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .description-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px 14px;
+            margin-top: 6px;
+            border-left: 4px solid #2b6ef0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .description-box h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0a1a32;
+            margin-bottom: 4px;
+        }
+
+        .description-box p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #1e3350;
+        }
+
+        .description-box .hint {
+            background: #eef4fe;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            margin-top: 10px;
+            color: #1a3a6b;
+        }
+
+        .description-box .hint strong {
+            font-weight: 600;
+        }
+
+        .info-block {
+            background: #f2f6fe;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin: 8px 0 6px;
+            border: 1px solid #dce6f5;
+        }
+
+        .info-block .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed #dce6f5;
+            font-size: 14px;
+        }
+
+        .info-block .row:last-child {
+            border-bottom: none;
+        }
+
+        .info-block .label {
+            color: #52678b;
+            font-weight: 500;
+        }
+
+        .info-block .value {
+            color: #0a1a32;
+            font-weight: 600;
+            text-align: right;
+            word-break: break-word;
+            max-width: 65%;
+        }
+
+        .info-block .value.highlight {
+            color: #2b6ef0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 10px;
+            border: none;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 600;
+            background: #e6edfa;
+            color: #1f3f6e;
+            transition: 0.15s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #2b6ef0;
+            color: white;
+            box-shadow: 0 4px 12px rgba(43, 110, 240, 0.25);
+        }
+
+        .btn-primary:active {
+            background: #1a5ad6;
+        }
+
+        .btn:active {
+            opacity: 0.7;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 450px) {
+            .app-wrapper {
+                padding: 14px 10px 18px;
+            }
+            .description-box h3 {
+                font-size: 16px;
+            }
+            .info-block .row {
+                font-size: 13px;
+                flex-wrap: wrap;
+            }
+            .info-block .value {
+                max-width: 100%;
+                text-align: left;
+                margin-top: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper" id="app">
+
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="uz">🇺🇿 O'zbek</button>
+        <button class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
+    </div>
+
+    <div class="header">
+        <h1 id="mainTitle">📱 Click SuperApp</h1>
+        <span class="badge" id="mainBadge">Qo'llanma</span>
+    </div>
+
+    <div class="step-indicator" id="stepDots">
+        <div class="step-dot active" data-step="1"></div>
+        <div class="step-dot" data-step="2"></div>
+        <div class="step-dot" data-step="3"></div>
+        <div class="step-dot" data-step="4"></div>
+        <div class="step-dot" data-step="5"></div>
+    </div>
+
+    <div id="stepContent"></div>
+
+</div>
+
+<script>
+    (function() {
+        const langData = {
+            uz: {
+                mainTitle: "📱 Click SuperApp",
+                mainBadge: "Qo'llanma",
+                steps: [
+                    {
+                        label: "1-qadam",
+                        title: "Click ilovasini oching",
+                        description: "Telefoningizda Click SuperApp ni ishga tushiring. Bosh ekranda umumiy balans va xizmatlar ro'yxati ko'rinadi.",
+                        hint: "Pastdagi menyudan «Оплата» (💳) tugmasini bosing.",
+                        img: "image/1.jpg",
+                        alt: "1-rasm: Click SuperApp bosh ekran"
+                    },
+                    {
+                        label: "2-qadam",
+                        title: "«Оплата» bo'limiga o'ting",
+                        description: "Pastki panelda «Оплата» ni tanlang.",
+                        hint: "Ro'yxatdan «Оплата по реквизитам» ni qidirib toping.",
+                        img: "image/2.jpg",
+                        alt: "2-rasm: Оплата bo'limi"
+                    },
+                    {
+                        label: "3-qadam",
+                        title: "«Оплата по реквизитам» ni tanlang",
+                        description: "«Оплата по реквизитам» ni bosing.",
+                        hint: "«Оплата по реквизитам» toping .",
+                        img: "image/3.jpg",
+                        alt: "3-rasm: Оплата по реквизитам tanlovi"
+                    },
+                    {
+                        label: "4-qadam",
+                        title: "«Оплата по реквизитам» ni bosing",
+                        description: "4-rasmda ko'rsatilganidek, «Оплата по реквизитам» tugmasini bosing.",
+                        hint: "«Оплата по реквизитам» ni bosing.",
+                        img: "image/4.jpg",
+                        alt: "4-rasm: Оплата по реквизитам"
+                    },
+                    {
+                        label: "5-qadam",
+                        title: "To'lov ma'lumotlarini kiriting va tasdiqlang",
+                        description: `
+                            <div class="info-block">
+                                <div class="row">
+                                    <span class="label">🔢 MFO raqami</span>
+                                    <span class="value highlight">00014</span>
+                                </div>
+                                <div class="row">
+                                    <span class="label">💳 Hisob raqam (р/с)</span>
+                                    <span class="value">2159 6000 3004 4799 5001</span>
+                                </div>
+                                <div class="row">
+                                    <span class="label">📝 To'lov maqsadi</span>
+                                    <span class="value" style="font-weight:400; font-size:13px;">Tuman nomi, Tashkilot yuridik nomi va Shartnoma raqami</span>
+                                </div>
+                                <div class="row">
+                                    <span class="label">💰 Summa</span>
+                                    <span class="value highlight">______ sum</span>
+                                </div>
+                            </div>
+                            <p style="margin-top:8px;">
+                                <strong>MFO raqami 00014</strong> — ni kiriting.<br>
+                                <strong>Hisob raqam (р/с)</strong> — 21596000300447995001 ni kiriting.<br>
+                                <strong>To'lov maqsadi</strong> — tuman nomi, tashkilot yuridik nomi va shartnoma raqamini yozing.<br>
+                                <strong>Summa</strong> — to'lov summasini kiriting.<br>
+                                So'ng <strong>«Продолжить»</strong> tugmasini bosing.
+                            </p>
+                        `,
+                        hint: "Barcha ma'lumotlarni to'g'ri kiriting va «Продолжить» ni bosing.",
+                        img: "image/5.jpg",
+                        alt: "5-rasm: To'lovni tasdiqlash",
+                        isSpecial: true
+                    }
+                ]
+            },
+            ru: {
+                mainTitle: "📱 Click SuperApp",
+                mainBadge: "Руководство",
+                steps: [
+                    {
+                        label: "Шаг 1",
+                        title: "Откройте Click SuperApp",
+                        description: "Запустите Click SuperApp на телефоне. На главном экране вы увидите общий баланс и список сервисов.",
+                        hint: "В нижнем меню нажмите «Оплата» (💳).",
+                        img: "image/1.jpg",
+                        alt: "1-рис: Главный экран Click SuperApp"
+                    },
+                    {
+                        label: "Шаг 2",
+                        title: "Перейдите в раздел «Оплата»",
+                        description: "В нижней панели выберите «Оплата».",
+                        hint: "Найдите в списке «Оплата по реквизитам».",
+                        img: "image/2.jpg",
+                        alt: "2-рис: Раздел Оплата"
+                    },
+                    {
+                        label: "Шаг 3",
+                        title: "Выберите «Оплата по реквизитам»",
+                        description: "Нажмите на «Оплата по реквизитам».",
+                        hint: "Нажмите на «Оплата по реквизитам».",
+                        img: "image/3.jpg",
+                        alt: "3-рис: Выбор Оплата по реквизитам"
+                    },
+                    {
+                        label: "Шаг 4",
+                        title: "Нажмите «Оплата по реквизитам»",
+                        description: "Как показано на 4-м рисунке, нажмите на «Оплата по реквизитам».",
+                        hint: "Нажмите «Оплата по реквизитам».",
+                        img: "image/4.jpg",
+                        alt: "4-рис: Оплата по реквизитам"
+                    },
+                    {
+                        label: "Шаг 5",
+                        title: "Введите данные оплаты и подтвердите",
+                        description: `
+                            <div class="info-block">
+                                <div class="row">
+                                    <span class="label">🔢 МФО банка</span>
+                                    <span class="value highlight">00014</span>
+                                </div>
+                                <div class="row">
+                                    <span class="label">💳 Расчётный счёт (р/с)</span>
+                                    <span class="value">2159 6000 3004 4799 5001</span>
+                                </div>
+                                <div class="row">
+                                    <span class="label">📝 Назначение платежа</span>
+                                    <span class="value" style="font-weight:400; font-size:13px;">Название района, Юридическое название организации и Номер договора</span>
+                                </div>
+                                <div class="row">
+                                    <span class="label">💰 Сумма</span>
+                                    <span class="value highlight">______ сум</span>
+                                </div>
+                            </div>
+                            <p style="margin-top:8px;">
+                                <strong>МФО 00014</strong> — введите МФО банка.<br>
+                                <strong>Расчётный счёт (р/с)</strong> — введите 21596000300447995001.<br>
+                                <strong>Назначение платежа</strong> — укажите район, юридическое название организации и номер договора.<br>
+                                <strong>Сумма</strong> — введите сумму оплаты.<br>
+                                Затем нажмите <strong>«Продолжить»</strong>.
+                            </p>
+                        `,
+                        hint: "Введите все данные правильно и нажмите «Продолжить».",
+                        img: "image/5.jpg",
+                        alt: "5-рис: Подтверждение оплаты",
+                        isSpecial: true
+                    }
+                ]
+            }
+        };
+
+        let currentLang = 'uz';
+        let currentStep = 1;
+
+        const contentEl = document.getElementById('stepContent');
+        const dots = document.querySelectorAll('.step-dot');
+        const mainTitle = document.getElementById('mainTitle');
+        const mainBadge = document.getElementById('mainBadge');
+
+        const langBtns = document.querySelectorAll('.lang-btn');
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                langBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentLang = this.dataset.lang;
+                updateLanguage();
+                renderStep(currentStep);
+            });
+        });
+
+        function updateLanguage() {
+            const data = langData[currentLang];
+            mainTitle.textContent = data.mainTitle;
+            mainBadge.textContent = data.mainBadge;
+        }
+
+        function renderStep(step) {
+            if (step < 1 || step > 5) return;
+            const data = langData[currentLang];
+            const stepData = data.steps[step - 1];
+            if (!stepData) return;
+
+            dots.forEach((dot, idx) => {
+                const num = idx + 1;
+                dot.classList.remove('active', 'done');
+                if (num === step) dot.classList.add('active');
+                else if (num < step) dot.classList.add('done');
+            });
+
+            const isUz = currentLang === 'uz';
+            const prevLabel = isUz ? '⬅ Orqaga' : '⬅ Назад';
+            const nextLabel = step === 5 ? (isUz ? '✅ Tugatish' : '✅ Завершить') : (isUz ? 'Keyingi ➡' : 'Далее ➡');
+
+            let descriptionHtml = stepData.description;
+            if (stepData.isSpecial) {
+                descriptionHtml = stepData.description;
+            } else {
+                descriptionHtml = `<p>${stepData.description}</p>`;
+            }
+
+            contentEl.innerHTML = `
+                <div class="card">
+                    <div class="step-label">📌 ${stepData.label}</div>
+                    <img src="${stepData.img}" alt="${stepData.alt}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="img-note" style="${stepData.img ? 'display:none;' : ''}">⚠️ Rasm topilmadi: ${stepData.img}</div>
+                    <div style="margin-top:6px; font-size:13px; color:#6f82a3; text-align:center;">${stepData.alt}</div>
+                </div>
+
+                <div class="description-box">
+                    <h3>${step}. ${stepData.title}</h3>
+                    ${descriptionHtml}
+                    <div class="hint">💡 <strong>${isUz ? 'Maslahat' : 'Совет'}:</strong> ${stepData.hint}</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button id="prevBtn" class="btn" ${step === 1 ? 'disabled' : ''}>${prevLabel}</button>
+                    <button id="nextBtn" class="btn btn-primary">${nextLabel}</button>
+                </div>
+            `;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function() {
+                    if (currentStep > 1) {
+                        currentStep--;
+                        renderStep(currentStep);
+                    }
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function() {
+                    if (currentStep < 5) {
+                        currentStep++;
+                        renderStep(currentStep);
+                    } else {
+                        const msg = isUz 
+                            ? '✅ To\'lov bo\'yicha qo\'llanma yakunlandi!\nBarcha qadamlarni bajarib, Click orqali to\'lovni amalga oshiring.'
+                            : '✅ Руководство по оплате завершено!\nВыполните все шаги и произведите оплату через Click.';
+                        alert(msg);
+                    }
+                });
+            }
+        }
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', function() {
+                const num = idx + 1;
+                if (num >= 1 && num <= 5) {
+                    currentStep = num;
+                    renderStep(currentStep);
+                }
+            });
+        });
+
+        updateLanguage();
+        renderStep(currentStep);
+    })();
+</script>
+
+</body>
+</html>
